@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('管理后台')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container py-4">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <h5 class="mb-2">管理后台 · <span th:text="${session.LOGIN_USER.realName}">管理员</span></h5>
+            <p class="text-muted mb-0">建议操作顺序：新建实验室 → 指定负责教师 → 配置时段 → 学生即可预约。</p>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">实验室管理</h6>
+                    <p class="text-muted small">增删改、负责人、免审批开关。</p>
+                    <a class="btn btn-primary btn-sm" th:href="@{/admin/labs}">进入</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">预约管理</h6>
+                    <p class="text-muted small">全量查询、审批、强制取消。</p>
+                    <a class="btn btn-primary btn-sm" th:href="@{/admin/reservations}">进入</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">用户管理</h6>
+                    <p class="text-muted small">分配教师/管理员账号、禁用、重置密码。</p>
+                    <a class="btn btn-primary btn-sm" th:href="@{/admin/users}">进入</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">审计日志</h6>
+                    <p class="text-muted small">关键写操作可追溯。</p>
+                    <a class="btn btn-primary btn-sm" th:href="@{/admin/audits}">进入</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

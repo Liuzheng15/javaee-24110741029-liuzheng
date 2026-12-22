@@ -1,18 +1,37 @@
 server:
   port: 8080
+  servlet:
+    session:
+      timeout: 30m
+      # 只用 Cookie 传 sessionId，避免 URL 上出现 ;jsessionid=
+      tracking-modes: cookie
 
 spring:
   application:
     name: lab-reservation
   datasource:
-    url: jdbc:mysql://localhost:3306/lab_reservation?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
-    username: root
-    password: ${DB_PASSWORD:123456}
     driver-class-name: com.mysql.cj.jdbc.Driver
+    # 数据库连接使用环境变量覆盖，仓库里不放真实凭据（评审整改项 B）。
+    # 本机快速运行可用默认值；生产或多环境请通过环境变量注入：
+    #   set DB_USERNAME=xxx  /  set DB_PASSWORD=xxx  /  set DB_NAME=xxx
+    url: jdbc:mysql://localhost:3306/${DB_NAME:lab_reservation}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
   thymeleaf:
     cache: false
+  messages:
+    encoding: UTF-8
 
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
+    # 开发期把 SQL 打出来，答辩演示完可以关掉
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+logging:
+  level:
+    com.example.labreserve: debug

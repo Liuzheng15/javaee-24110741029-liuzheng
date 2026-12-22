@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('学生首页')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container py-4">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <h5 class="mb-2">你好，<span th:text="${session.LOGIN_USER.realName}">同学</span></h5>
+            <p class="text-muted mb-0">选择下面的入口开始使用。只能看到自己的预约；提交后如需审批，状态会显示为「待审批」。</p>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">浏览实验室</h6>
+                    <p class="text-muted small">查看开放时段与占用情况，选择时段提交预约。</p>
+                    <a class="btn btn-primary btn-sm" th:href="@{/labs}">进入实验室列表</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">我的预约</h6>
+                    <p class="text-muted small">查看审批进度、驳回原因，或在时限内取消预约。</p>
+                    <a class="btn btn-outline-primary btn-sm" th:href="@{/my/reservations}">查看我的预约</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

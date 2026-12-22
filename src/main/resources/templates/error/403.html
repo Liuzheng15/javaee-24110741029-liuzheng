@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('无权限')}"></head>
+<body class="bg-light">
+
+<div class="auth-wrapper" style="max-width: 560px;">
+    <div class="card shadow-sm">
+        <div class="card-body p-4 text-center">
+            <div class="display-6 text-danger mb-2">403</div>
+            <h5 class="mb-2">没有访问权限</h5>
+            <p class="text-muted">当前账号的角色不允许访问该页面。</p>
+            <a class="btn btn-primary" th:href="@{/}">回到首页</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('时段配置')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container py-4">
+    <a class="btn btn-link btn-sm px-0" th:href="@{${backPath}}">← 返回</a>
+    <h5 class="mb-1">时段配置 · <span th:text="${lab.name}"></span></h5>
+    <p class="text-muted small">实验室容量 <span th:text="${lab.capacity}"></span> 人；同一实验室内时段不得重叠。</p>
+
+    <div class="alert alert-success py-2 small" th:if="${msg}" th:text="${msg}"></div>
+    <div class="alert alert-danger py-2 small" th:if="${error}" th:text="${error}"></div>
+
+    <div class="row g-3">
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+                    <h6 class="fw-bold">新增单个时段</h6>
+                    <form method="post" th:action="@{${basePath} + '/save'}">
+                        <div class="mb-2">
+                            <label class="form-label">星期</label>
+                            <select class="form-select form-select-sm" name="dayOfWeek">
+                                <option value="1">周一</option><option value="2">周二</option>
+                                <option value="3">周三</option><option value="4">周四</option>
+                                <option value="5">周五</option><option value="6">周六</option>
+                                <option value="7">周日</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mb-2">
+                                <label class="form-label">开始</label>
+                                <input type="time" class="form-control form-control-sm" name="startTime" value="08:00" required>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <label class="form-label">结束</label>
+                                <input type="time" class="form-control form-control-sm" name="endTime" value="09:00" required>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">容量</label>
+                            <input type="number" class="form-control form-control-sm" name="capacity"
+                                   th:value="${lab.capacity}" min="1" th:max="${lab.capacity}" required>
+                        </div>
+                        <button class="btn btn-sm btn-primary">添加</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">一键生成</h6>
+                    <form method="post" th:action="@{${basePath} + '/generate'}">
+                        <div class="mb-2">
+                            <label class="form-label d-block">星期</label>
+                            <div class="form-check form-check-inline" th:each="d : ${#numbers.sequence(1,7)}">
+                                <input class="form-check-input" type="checkbox" name="daysOfWeek"
+                                       th:id="'d' + ${d}" th:value="${d}" th:checked="${d <= 5}">
+                                <label class="form-check-label small" th:for="'d' + ${d}" th:text="'周' + ${d}"></label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mb-2">
+                                <label class="form-label">从</label>
+                                <input type="time" class="form-control form-control-sm" name="begin" value="08:00" required>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <label class="form-label">到</label>
+                                <input type="time" class="form-control form-control-sm" name="end" value="22:00" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mb-2">
+                                <label class="form-label">每节分钟</label>
+                                <input type="number" class="form-control form-control-sm" name="stepMinutes" value="60" min="30" max="240">
+                            </div>
+                            <div class="col-6 mb-2">
+                                <label class="form-label">容量</label>
+                                <input type="number" class="form-control form-control-sm" name="capacity"
+                                       th:value="${lab.capacity}" min="1" th:max="${lab.capacity}">
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary">生成（重叠自动跳过）</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead class="table-light">
+                        <tr><th>星期</th><th>时段</th><th>容量</th><th>状态</th><th>操作</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="s : ${slots}">
+                            <td th:text="'周' + ${s.dayOfWeek}"></td>
+                            <td th:text="${s.startTime} + ' - ' + ${s.endTime}"></td>
+                            <td th:text="${s.capacity}"></td>
+                            <td>
+                                <span class="badge bg-success" th:if="${s.status == 1}">开放</span>
+                                <span class="badge bg-dark" th:unless="${s.status == 1}">已停用</span>
+                            </td>
+                            <td>
+                                <form method="post" th:action="@{${basePath} + '/' + ${s.id} + '/delete'}"
+                                      onsubmit="return confirm('删除该时段？已有预约的时段会被停用。');">
+                                    <button class="btn btn-sm btn-outline-danger">删除</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(slots)}">
+                            <td colspan="5" class="text-center text-muted py-4">还没有时段，可用左侧"一键生成"</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('实验室详情')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container py-4">
+    <a class="btn btn-link btn-sm px-0" th:href="@{/labs}">← 返回列表</a>
+
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body">
+            <h5 class="mb-1" th:text="${lab.name}">实验室</h5>
+            <div class="text-muted small">
+                <span th:text="${lab.location}"></span> · 容量
+                <span th:text="${lab.capacity}"></span> 人 ·
+                <span th:text="${lab.autoApprove == 1} ? '免审批，提交即通过' : '提交后需管理员/负责教师审批'"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-success py-2 small" th:if="${msg}" th:text="${msg}"></div>
+    <div class="alert alert-danger py-2 small" th:if="${error}" th:text="${error}"></div>
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <form method="get" th:action="@{'/labs/' + ${lab.id}}" class="d-flex gap-2 mb-3">
+                        <input type="date" class="form-control" name="date"
+                               th:value="${date}" th:min="${today}" onchange="this.form.submit()">
+                    </form>
+
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                        <tr><th>时段</th><th>容量</th><th>状态</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="s : ${slots}">
+                            <td th:text="${s.startTime + ' - ' + s.endTime}"></td>
+                            <td th:text="${s.capacity}"></td>
+                            <td>
+                                <span class="badge bg-success" th:if="${s.state == 'FREE'}">可预约</span>
+                                <span class="badge bg-warning text-dark" th:if="${s.state == 'TAKEN'}">已占用</span>
+                                <span class="badge bg-secondary" th:if="${s.state == 'EXPIRED'}">已过可约时间</span>
+                                <span class="badge bg-dark" th:if="${s.state == 'CLOSED'}">未开放</span>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(slots)}">
+                            <td colspan="3" class="text-muted">该日没有开放时段（可切换日期，或联系管理员配置）。</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-muted small mt-2 mb-0">
+                        占用表只显示状态，不显示他人预约信息。已占用包含"待审批"（提交即占位）。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-3">提交预约</h6>
+                    <form method="post" th:action="@{/reservations}">
+                        <input type="hidden" name="labId" th:value="${lab.id}">
+                        <input type="hidden" name="reserveDate" th:value="${date}">
+
+                        <div class="mb-3">
+                            <label class="form-label">选择时段</label>
+                            <select class="form-select" name="slotId" required>
+                                <option value="">请选择</option>
+                                <option th:each="s : ${slots}" th:if="${s.reservable}"
+                                        th:value="${s.slotId}"
+                                        th:text="${s.startTime + ' - ' + s.endTime + '（容量 ' + s.capacity + '）'}"></option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">使用用途</label>
+                            <input type="text" class="form-control" name="purpose"
+                                   maxlength="100" required placeholder="例如：课程实验 / 毕业设计">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">使用人数</label>
+                            <input type="number" class="form-control" name="peopleCount"
+                                   min="1" th:max="${lab.capacity}" value="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"
+                                onclick="this.disabled=true;this.form.submit();">提交预约</button>
+                    </form>
+                    <p class="text-muted small mt-2 mb-0">
+                        只能预约未来时段（至少提前 30 分钟）；开始前 2 小时内不可自行取消。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('我负责的实验室')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container py-4">
+    <h5 class="mb-3">我负责的实验室</h5>
+    <div class="alert alert-success py-2 small" th:if="${msg}" th:text="${msg}"></div>
+
+    <div class="card border-0 shadow-sm">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+            <tr><th>ID</th><th>名称</th><th>位置</th><th>容量</th><th>审批方式</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="lab : ${labs}">
+                <td th:text="${lab.id}"></td>
+                <td th:text="${lab.name}"></td>
+                <td th:text="${lab.location}"></td>
+                <td th:text="${lab.capacity}"></td>
+                <td th:text="${lab.autoApprove == 1} ? '免审批' : '需审批'"></td>
+                <td>
+                    <a class="btn btn-sm btn-outline-primary"
+                       th:href="@{'/teacher/labs/' + ${lab.id} + '/slots'}">配置时段</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(labs)}">
+                <td colspan="6" class="text-center text-muted py-4">
+                    暂无负责的实验室，请联系管理员在「实验室管理」中指定你为负责人。
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('实验室编辑')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container py-4" style="max-width: 720px;">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <h5 class="mb-3" th:text="${form.id == null} ? '新增实验室' : '编辑实验室 #' + ${form.id}"></h5>
+
+            <div class="alert alert-danger py-2 small" th:if="${error}" th:text="${error}"></div>
+
+            <form method="post" th:action="@{/admin/labs/save}" th:object="${form}" novalidate>
+                <input type="hidden" th:field="*{id}">
+
+                <div class="mb-3">
+                    <label class="form-label">名称</label>
+                    <input class="form-control" th:field="*{name}" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">位置</label>
+                    <input class="form-control" th:field="*{location}" placeholder="例如：实验楼 A302">
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">容量（人）</label>
+                        <input type="number" class="form-control" th:field="*{capacity}" min="1" max="500" required>
+                        <div class="field-error" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">负责教师</label>
+                        <select class="form-select" th:field="*{ownerId}">
+                            <option value="">不指定（管理员直管）</option>
+                            <option th:each="t : ${teachers}" th:value="${t.id}" th:text="${t.label}"></option>
+                        </select>
+                        <div class="form-text">指定后，该教师可在教师端审批本室预约、配置本室时段。</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">审批方式</label>
+                    <select class="form-select" th:field="*{autoApprove}">
+                        <option value="0">需审批（默认）</option>
+                        <option value="1">免审批（提交即通过）</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">简介</label>
+                    <textarea class="form-control" th:field="*{description}" rows="2" maxlength="255"></textarea>
+                </div>
+
+                <button class="btn btn-primary">保存</button>
+                <a class="btn btn-link" th:href="@{/admin/labs}">返回</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
