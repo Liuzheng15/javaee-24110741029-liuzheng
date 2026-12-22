@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('我的预约')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">我的预约</h5>
+        <a class="btn btn-primary btn-sm" th:href="@{/labs}">去预约</a>
+    </div>
+
+    <div class="alert alert-success py-2 small" th:if="${msg}" th:text="${msg}"></div>
+    <div class="alert alert-danger py-2 small" th:if="${error}" th:text="${error}"></div>
+
+    <div class="btn-group btn-group-sm mb-3">
+        <a class="btn btn-outline-secondary" th:classappend="${#strings.isEmpty(status)} ? 'active'" th:href="@{/my/reservations}">全部</a>
+        <a class="btn btn-outline-secondary" th:classappend="${status == 'PENDING'} ? 'active'" th:href="@{/my/reservations(status='PENDING')}">待审批</a>
+        <a class="btn btn-outline-secondary" th:classappend="${status == 'APPROVED'} ? 'active'" th:href="@{/my/reservations(status='APPROVED')}">已通过</a>
+        <a class="btn btn-outline-secondary" th:classappend="${status == 'REJECTED'} ? 'active'" th:href="@{/my/reservations(status='REJECTED')}">已驳回</a>
+        <a class="btn btn-outline-secondary" th:classappend="${status == 'CANCELLED'} ? 'active'" th:href="@{/my/reservations(status='CANCELLED')}">已取消</a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>实验室</th><th>日期</th><th>时段</th><th>用途</th><th>人数</th>
+                    <th>状态</th><th>提交时间</th><th>操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${page.records}">
+                    <td th:text="${r.labName}"></td>
+                    <td th:text="${r.reserveDate}"></td>
+                    <td th:text="${r.startTime + '-' + r.endTime}"></td>
+                    <td th:text="${r.purpose}"></td>
+                    <td th:text="${r.peopleCount}"></td>
+                    <td>
+                        <span class="badge" th:text="${r.statusLabel}"
+                              th:classappend="${r.status == 'APPROVED'} ? 'bg-success' : (${r.status == 'PENDING'} ? 'bg-warning text-dark' : 'bg-secondary')"></span>
+                        <div class="text-danger small" th:if="${r.status == 'REJECTED'}" th:text="${r.rejectReason}"></div>
+                    </td>
+                    <td class="small text-muted" th:text="${r.createTime}"></td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{'/reservations/' + ${r.id}}">详情</a>
+                        <form class="d-inline" method="post" th:if="${r.canCancel}"
+                              th:action="@{'/reservations/' + ${r.id} + '/cancel'}"
+                              onsubmit="return confirm('确定取消该预约吗？');">
+                            <button class="btn btn-sm btn-outline-danger">取消</button>
+                        </form>
+                        <div class="text-muted small" th:if="${r.cancelHint}" th:text="${r.cancelHint}"></div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(page.records)}">
+                    <td colspan="8" class="text-muted text-center py-4">还没有预约记录</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3 small" th:if="${page.pages > 1}">
+        <span class="text-muted" th:text="'共 ' + ${page.total} + ' 条 / ' + ${page.pages} + ' 页'"></span>
+        <div>
+            <a class="btn btn-sm btn-outline-secondary" th:if="${page.current > 1}"
+               th:href="@{/my/reservations(page=${page.current-1},status=${status})}">上一页</a>
+            <a class="btn btn-sm btn-outline-secondary" th:if="${page.current < page.pages}"
+               th:href="@{/my/reservations(page=${page.current+1},status=${status})}">下一页</a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

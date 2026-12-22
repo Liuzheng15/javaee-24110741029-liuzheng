@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('实验室列表')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">可预约实验室</h5>
+        <a class="btn btn-outline-primary btn-sm" th:href="@{/my/reservations}">我的预约</a>
+    </div>
+
+    <div class="alert alert-info py-2 small" th:if="${msg}" th:text="${msg}"></div>
+    <div class="alert alert-danger py-2 small" th:if="${error}" th:text="${error}"></div>
+
+    <div class="row g-3">
+        <div class="col-md-4" th:each="lab : ${labs}">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold" th:text="${lab.name}">实验室</h6>
+                    <p class="text-muted small mb-1" th:text="${lab.location}">位置</p>
+                    <p class="small mb-2">
+                        容量 <span th:text="${lab.capacity}">0</span> 人
+                        <span class="badge bg-success ms-1" th:if="${lab.autoApprove == 1}">免审批</span>
+                        <span class="badge bg-secondary ms-1" th:if="${lab.autoApprove != 1}">需审批</span>
+                    </p>
+                    <p class="text-muted small" th:if="${!#strings.isEmpty(lab.description)}"
+                       th:text="${lab.description}"></p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <a class="btn btn-sm btn-primary w-100"
+                       th:href="@{'/labs/' + ${lab.id}}">查看时段并预约</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-12" th:if="${#lists.isEmpty(labs)}">
+            <div class="alert alert-secondary">暂无开放的实验室，请联系管理员。</div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('教师工作台')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container py-4">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <h5 class="mb-2">教师工作台 · <span th:text="${session.LOGIN_USER.realName}">老师</span></h5>
+            <p class="text-muted mb-0">
+                你只能审批、取消<strong>自己负责</strong>的实验室的预约；该限制在 Service 层用
+                <code>lab.owner_id</code> 强制追加，不依赖页面隐藏按钮。
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">预约审批</h6>
+                    <p class="text-muted small">通过 / 驳回（驳回必填原因），也可强制取消。</p>
+                    <a class="btn btn-primary btn-sm" th:href="@{/teacher/approvals}">进入审批</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">我负责的实验室</h6>
+                    <p class="text-muted small">配置开放时段，支持一键生成。</p>
+                    <a class="btn btn-outline-primary btn-sm" th:href="@{/teacher/labs}">查看</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">作为普通使用者</h6>
+                    <p class="text-muted small">教师同样可以预约实验室。</p>
+                    <a class="btn btn-outline-secondary btn-sm" th:href="@{/labs}">去预约</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('系统异常')}"></head>
+<body class="bg-light">
+
+<div class="auth-wrapper" style="max-width: 560px;">
+    <div class="card shadow-sm">
+        <div class="card-body p-4 text-center">
+            <div class="display-6 text-danger mb-2">500</div>
+            <h5 class="mb-2">系统开小差了</h5>
+            <p class="text-muted">请稍后重试；如果反复出现，请把控制台日志中的 traceId 提供给管理员。</p>
+            <a class="btn btn-primary" th:href="@{/}">回到首页</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
