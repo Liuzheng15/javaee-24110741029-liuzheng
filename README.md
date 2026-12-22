@@ -1,2 +1,33 @@
-# javaee-cd-2025-24110741029--
-University laboratory reservation management system: Spring Boot + MyBatis-Plus + MySQL + Thymeleaf. Supports laboratory/time-slot management, reservation requests and approval, conflict detection, cancellation/violation records, role-based access control, and one-click database setup.
+## 基于 Spring Boot 的实验室预约管理系统
+
+- 课程：《Java EE》
+- 题目类别：教务与校园服务
+- 学号：24110741029
+- 姓名：刘政
+- 技术栈：Spring Boot + MyBatis-Plus + MySQL + Thymeleaf/Bootstrap
+- JDK：17
+- 构建工具：Maven
+
+ ## 项目简介
+本项目面向高校实验室预约场景，围绕“实验室—时间段—预约申请—审批—使用/违约”核心业务，提供实验室与时间段管理、学生预约申请、管理员审批、时间冲突检测、预约取消与违约记录、我的预约查询、角色权限控制等功能。
+
+ ## 运行步骤
+1. 安装 JDK 17、Maven、MySQL 8.x。
+2. 执行 `db/` 下的建库与初始化脚本。
+3. 修改本地数据库配置，不要提交真实密码。
+4. 执行 `mvn spring-boot:run`。
+5. 浏览器访问 `http://localhost:8080`。
+
+ ## 数据库初始化
+见 `db/` 目录下的 SQL 脚本说明。
+
+ ## 目录说明
+- `docs/需求`：需求规格说明书、用例模型
+- `docs/设计`：架构设计、数据库设计、接口清单
+- `docs/测试`：测试用例、测试报告、缺陷与回归记录
+- `db/`：建库脚本与初始化数据
+- `src/`：工程源码
+- `AI_LOG.md`：AI 协作记录
+
+ AI 工具使用声明
+本项目使用deep seek辅助需求梳理、设计草稿、代码补全、报错解释与文档润色。实质性协作记录见 `deep seek`。所有 AI 生成内容均经本人理解、修改并在本地验证后提交。
