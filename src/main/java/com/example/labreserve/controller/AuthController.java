@@ -82,10 +82,11 @@ public class AuthController {
     }
 
     @GetMapping("/register")
-    public String registerPage(HttpServletRequest request) {
+    public String registerPage(HttpServletRequest request, Model model) {
         if (currentUser(request) != null) {
             return "redirect:/";
         }
+        model.addAttribute("form", new RegisterDTO());
         return "register";
     }
 
